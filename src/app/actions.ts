@@ -1,6 +1,5 @@
 "use server"
 
-import { randomUUID } from "crypto"
 import { updateTag } from "next/cache"
 import { saveFriend } from "@/lib/friends"
 
@@ -29,14 +28,12 @@ export async function addFriend(
     return { ok: false, message: "Please fill in every field.", errors }
   }
 
-  await saveFriend({
-    id: randomUUID(),
-    firstName,
-    lastName,
-    birthday,
-    city,
-    createdAt: new Date().toISOString(),
-  })
+  try {
+    await saveFriend({ firstName, lastName, birthday, city })
+  } catch (err) {
+    console.error(err)
+    return { ok: false, message: "Couldn't save just now. Please try again." }
+  }
   updateTag("friends")
 
   return { ok: true, message: `${firstName} was added to your address book.` }

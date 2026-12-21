@@ -7,6 +7,7 @@ Built with Next.js 16, Tailwind and shadcn/ui.
 
 ```bash
 npm install
+cp .env.example .env.local   # then fill in the two Supabase values
 npm run dev
 ```
 
@@ -17,10 +18,18 @@ Then open http://localhost:3000.
 
 ## Where the data lives
 
-No database yet. Friends are saved to `data/friends.json` (created on the
-first save, and ignored by git). All reading and writing goes through
-`src/lib/friends.ts`, so swapping in a real database later means changing
-`getFriends()` and `saveFriend()` in that one file.
+Friends are stored in the `friends` table of the **friends-book** Supabase
+project. The app talks to it from the server only, using two env vars:
+
+- `SUPABASE_URL`: the project URL
+- `SUPABASE_PUBLISHABLE_KEY`: the project's publishable key
+
+Set them in `.env.local` for local dev, and in Vercel (Project → Settings →
+Environment Variables) for deployments. All reading and writing goes through
+`src/lib/friends.ts`.
+
+The table has row-level security on, with policies that let anyone read and
+add friends (there's no login). Nobody can edit or delete through the app.
 
 ## Project map
 
